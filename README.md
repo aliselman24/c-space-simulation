@@ -1,39 +1,71 @@
-# 🌌 Space Travel Simulation in C (C ile Uzay Simülasyonu)
+# 🌌 C ile Uzay Yolculuğu Simülasyonu
 
-![C](https://img.shields.io/badge/Language-C-A8B9CC?style=for-the-badge&logo=c&logoColor=white)
-![Memory Management](https://img.shields.io/badge/Focus-Pointers%20%26%20Memory-red?style=for-the-badge)
-![Structs](https://img.shields.io/badge/Architecture-Struct%20Composition-blue?style=for-the-badge)
+![C](https://img.shields.io/badge/Dil-C-A8B9CC?style=flat-square&logo=c&logoColor=black)
+![Bellek Yönetimi](https://img.shields.io/badge/Odak-Pointer%20%26%20Bellek%20Yönetimi-0F766E?style=flat-square)
+![Struct Yapısı](https://img.shields.io/badge/Mimari-Struct%20Bileşimi-17365D?style=flat-square)
+![Lisans](https://img.shields.io/badge/Lisans-MIT-0F766E?style=flat-square)
 
-## 🚀 Proje Hakkında (About)
-Bu proje, Java ile geliştirilen uzay simülasyonunun **C programlama dili** ile yeniden uygulanmış halidir. Amaç, Nesne Yönelimli Programlama (OOP) kavramlarını (Kalıtım, Polimorfizm) saf C dilinde **Struct (Yapı)** ve **Pointer** kullanarak simüle etmektir.
+## 📝 Proje Hakkında
 
-Proje, gezegenler arası seyahat eden araçları, mürettebatın yaşam döngüsünü ve zamanın göreceli akışını yöneten bir konsol simülasyonudur.
+Bu proje, nesne yönelimli programlama (OOP) kavramlarının (kalıtım, kapsülleme ve çok biçimlilik benzeri yapılar) saf **C programlama dili** üzerinde `struct` bileşimi ve işaretçiler (pointer) kullanılarak nasıl modellenebileceğini gösteren bir **uzay yolculuğu simülasyonudur**.
 
-## ⚙️ Teknik Özellikler (Technical Highlights)
+Gezegenler arası seyahat eden araçlar, mürettebatın yaşam döngüsü ve her gezegenin kendi saat/gün döngüsüne göre akan göreli zaman, modüler `.c` ve `.h` dosyalarıyla konsol üzerinde simüle edilir.
 
-Bu projeyi teknik açıdan değerli kılan özellikler:
+## ⚙️ Teknik Özellikler
 
-* **Struct Composition (Yapısal Mimari):**
-    * C dilinde sınıf (class) yapısı olmadığı için, `Gezegen` struct'ı temel alınarak `GazDeviGezegen`, `KayacGezegen` gibi özelleşmiş yapılar oluşturulmuştur.
-* **Dynamic Memory Management (Bellek Yönetimi):**
-    * Tüm nesneler (Araçlar, Kişiler, Gezegenler) çalışma zamanında `malloc` ile dinamik olarak oluşturulur ve simülasyon sonunda `free` ile temizlenir, böylece bellek sızıntısı (memory leak) önlenir.
-* **File I/O & Parsing:**
-    * `DosyaOkuyucu.c` modülü, metin dosyalarını satır satır okur ve string manipülasyonu ile verileri `struct` yapılarına dönüştürür.
-* **Modüler Tasarım:**
-    * Her varlık (Arac, Kisi, ZamanHesaplayici) kendi `.c` ve `.h` dosyalarında izole edilmiştir.
+- **Struct Composition (Yapısal Bileşim):** Temel `Gezegen` yapısı genişletilerek `KayacGezegen`, `GazDeviGezegen`, `BuzDeviGezegen` ve `CuceGezegen` yapıları modellenmiştir.
+- **Dinamik Bellek Yönetimi:** Gezegenler, araçlar ve kişiler çalışma zamanında `malloc` ile oluşturulur ve simülasyon sonunda `free` ile temizlenir.
+- **Dosya Okuma ve Ayrıştırma:** `DosyaOkuyucu` modülü `data/` klasöründeki `.txt` verilerini okuyup `struct` yapılarına dönüştürür.
+- **Modüler Mimari:** Her varlık ve yardımcı bileşen kendi `.h` başlık dosyası ve `.c` kaynak dosyasında izole edilmiştir.
 
-## 📦 Dosya Yapısı
+## 🛠️ Teknolojiler
 
-* **`uzay_simulasyonu.c`**: `main` fonksiyonunu içeren ve simülasyon döngüsünü (Loop) yöneten ana dosya.
-* **`Gezegen.c` / `KayacGezegen.c`...**: Gezegen türleri ve özellikleri.
-* **`Arac.c`**: Araçların durumu (`Bekliyor`, `Yolda`, `İMHA`) ve yakıt hesabı.
-* **`ZamanHesaplayici.c`**: Gezegenlerin dönüş hızına göre varış sürelerini hesaplayan matematiksel modül.
+- **Dil:** C (GCC)
+- **Derleme Aracı:** Makefile (`mingw32-make` / `make`)
 
-## 🛠️ Kurulum ve Derleme (Build & Run)
+## 📁 Proje Yapısı
 
-Projeyi derlemek için GCC derleyicisi önerilir.
+```text
+c-space-simulation/
+├── bin/                   # Derlenmiş çalıştırılabilir dosya çıktısı
+├── data/
+│   ├── Araclar.txt        # Uzay araçları veri dosyası
+│   ├── Gezegenler.txt     # Gezegen tanımları
+│   └── Kisiler.txt        # Mürettebat kayıtları
+├── include/               # Başlık (.h) dosyaları
+├── lib/                   # Nesne (.o) dosyaları
+├── src/                   # Kaynak (.c) dosyaları
+├── .gitignore
+├── LICENSE
+├── makefile
+└── README.md
+```
 
-**1. Derleme (Compile):**
-Terminalde proje dizinine gidip şu komutu çalıştırın:
+## 🚀 Kurulum ve Çalıştırma
+
+### 1. Depoyu Klonlayın
+
 ```bash
-gcc uzay_simulasyonu.c Arac.c DosyaOkuyucu.c GazDeviGezegen.c Gezegen.c KayacGezegen.c BuzDeviGezegen.c CuceGezegen.c Kisi.c ZamanHesaplayici.c -o SpaceSim
+git clone https://github.com/aliselman24/c-space-simulation.git
+cd c-space-simulation
+```
+
+### 2. Derleyin ve Çalıştırın
+
+**Makefile ile (Önerilen - Windows MinGW):**
+
+```powershell
+mingw32-make compile
+mingw32-make run
+```
+
+**GCC ile Doğrudan Derleme:**
+
+```bash
+gcc -Iinclude src/*.c -o bin/space-sim
+./bin/space-sim
+```
+
+## 📄 Lisans
+
+Bu proje [MIT Lisansı](LICENSE) ile lisanslanmıştır.

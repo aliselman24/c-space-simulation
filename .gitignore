@@ -1,2 +1,14 @@
-"*.exe" 
-"*.o" 
+# Derleme çıktıları
+bin/*
+!bin/.gitkeep
+lib/*
+!lib/.gitkeep
+*.exe
+*.o
+*.out
+
+# IDE ve sistem dosyaları
+.vscode/
+.vs/
+*.log
+.DS_Store
